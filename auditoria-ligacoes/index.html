@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria automática de ligações</title>
+<meta name="description" content="Case de dados: 21 mil gravações auditadas com Python e IA local. Vinicius Ribeiro, analista de dados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#0f172a; --muted:#5b6478; --line:#e3e7ef;
+  --accent:#2563eb; --accent-soft:#dbe6ff; --ok:#15803d; --ok-soft:#dcfce7; --bad:#b91c1c; --bad-soft:#fee2e2;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020; --surface:#121a2e; --ink:#e8ecf6; --muted:#9aa4bd; --line:#232d46;
+    --accent:#6ea0ff; --accent-soft:#1c2a4d; --ok:#4ade80; --ok-soft:#12301f; --bad:#f87171; --bad-soft:#3a1717;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020; --surface:#121a2e; --ink:#e8ecf6; --muted:#9aa4bd; --line:#232d46;
+  --accent:#6ea0ff; --accent-soft:#1c2a4d; --ok:#4ade80; --ok-soft:#12301f; --bad:#f87171; --bad-soft:#3a1717;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 120px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.brand{font-weight:700;font-size:14px;color:var(--muted);letter-spacing:.02em}
+.brand b{color:var(--ink)}
+.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.scene{display:none;padding:40px 40px 32px;min-height:460px;animation:fade .5s ease}
+.scene.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.4vw,36px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:720px;margin:0 0 24px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.g3,.g4,.g2{grid-template-columns:1fr 1fr}.scene{padding:28px 18px 24px;min-height:0}}
+@media (max-width:440px){.g3,.g4,.g2{grid-template-columns:1fr}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat .v{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 18px}
+@media (max-width:760px){.pipe{grid-template-columns:1fr}}
+.step{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s, transform .2s}
+.step:hover{transform:translateY(-2px)}
+.step:focus:not(.sel){border-color:var(--line)}
+.step.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.step .n{font-size:12px;font-weight:700;color:var(--accent)}
+.step .t{font-weight:700;margin-top:2px}
+.step .s{font-size:12px;color:var(--muted)}
+.detail{background:var(--accent-soft);border-radius:14px;padding:16px 18px;min-height:86px}
+.detail b{color:var(--accent)}
+/* funil */
+.bar{height:34px;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:13px;font-weight:600;color:#fff;margin-bottom:8px;transition:width 1s ease}
+/* decisão */
+.answers{display:grid;gap:8px}
+.ans{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+.pill{font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px}
+.yes{background:var(--ok-soft);color:var(--ok)} .no{background:var(--bad-soft);color:var(--bad)} .na{background:var(--line);color:var(--muted)}
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.toggle button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.toggle button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+/* simulador */
+.sim{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:440px){.vs{grid-template-columns:1fr}}
+/* player */
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(15,23,42,.08)}
+.player .in{max-width:1040px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.pbtn{flex:none;width:44px;height:44px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.nav{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:16px}
+.dots{display:flex;gap:6px;flex:1;min-width:0}
+.dot{flex:1;height:6px;border-radius:6px;background:var(--line);border:none;padding:0;cursor:pointer;position:relative;overflow:hidden}
+.dot i{position:absolute;inset:0;width:0;background:var(--accent)}
+.dot.done i{width:100%}
+.cap{font-size:12px;color:var(--muted);white-space:nowrap}
+@media (max-width:520px){.cap{display:none}}
+.legenda{margin-top:18px;font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;min-height:44px}
+footer{margin-top:22px;font-size:12px;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Criado e treinado por <b>Vinicius Ribeiro</b></div>
+    <button class="theme" id="tema" type="button">Tema</button>
+  </header>
+
+  <main class="stage" id="stage">
+    <!-- 1 -->
+    <section class="scene on" data-i="0">
+      <p class="kicker">Projeto de Vinicius Ribeiro · Python + IA local</p>
+      <h1>Auditoria automática de ligações</h1>
+      <p class="lead">Um sistema de inteligência artificial que criei e treinei para trocar meses de escuta manual por um processo automático, local e auditável, aplicado a 21 mil gravações de uma central de atendimento.</p>
+      <div class="grid g4">
+        <div class="stat"><div class="v" data-count="21058">0</div><div class="l">gravações auditadas</div></div>
+        <div class="stat"><div class="v" data-count="588" data-suf=" h">0</div><div class="l">de áudio analisadas</div></div>
+        <div class="stat"><div class="v" data-count="100" data-suf="%">0</div><div class="l">processado no próprio computador</div></div>
+        <div class="stat"><div class="v">R$ 0</div><div class="l">em licenças de software</div></div>
+      </div>
+      <p class="legenda">Aperte o play para ouvir a apresentação, ou navegue pelas cenas e clique nos elementos.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="scene" data-i="1">
+      <p class="kicker">O desafio</p>
+      <h2>Só pode faturar a ligação em que houve atendimento humano</h2>
+      <p class="lead">Uma central de atendimento de um programa social federal precisava comprovar isso registro por registro. Algumas gravações têm só a mensagem automática, sem ninguém falando.</p>
+      <div class="grid g3">
+        <div class="stat"><div class="v">21.058</div><div class="l">gravações no período, 33,9 GB</div></div>
+        <div class="stat"><div class="v">101 s</div><div class="l">de duração média por ligação</div></div>
+        <div class="stat"><div class="v">~3,5 meses</div><div class="l">para ouvir tudo à mão, em tempo integral</div></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="scene" data-i="2">
+      <p class="kicker">A solução</p>
+      <h2>Um pipeline que só gasta tempo onde há dúvida</h2>
+      <p class="lead">Desenhei cada etapa, do download ao relatório. Clique para ver os detalhes.</p>
+      <div class="pipe" id="pipe">
+        <button class="step sel" data-k="0"><div class="n">1</div><div class="t">Download</div><div class="s">API do sistema</div></button>
+        <button class="step" data-k="1"><div class="n">2</div><div class="t">Detecção de voz</div><div class="s">todas as ligações</div></button>
+        <button class="step" data-k="2"><div class="n">3</div><div class="t">Transcrição</div><div class="s">só as suspeitas</div></button>
+        <button class="step" data-k="3"><div class="n">4</div><div class="t">Regras</div><div class="s">fatura ou não</div></button>
+        <button class="step" data-k="4"><div class="n">5</div><div class="t">Relatório</div><div class="s">Excel com painel</div></button>
+      </div>
+      <div class="detail" id="detalhe"></div>
+      <div style="margin-top:18px">
+        <div class="bar" style="width:100%;background:var(--accent)">21.058 gravações passam pela detecção de voz</div>
+        <div class="bar" style="width:19%;min-width:320px;background:#7c3aed">4.029 vão para a transcrição (19%)</div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="scene" data-i="3">
+      <p class="kicker">A decisão</p>
+      <h2>Cada registro responde às perguntas da gestão</h2>
+      <p class="lead">Escolha um exemplo (ilustrativo) e veja como a regra responde.</p>
+      <div class="toggle" id="casos">
+        <button class="sel" data-c="0">Conversa normal</button>
+        <button data-c="1">Só a mensagem automática</button>
+        <button data-c="2">Fala rápida antes da mensagem</button>
+      </div>
+      <div class="answers" id="respostas"></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="scene" data-i="4">
+      <p class="kicker">Treinamento</p>
+      <h2>Treinado com os meus rótulos</h2>
+      <p class="lead">Ouvi e rotulei uma amostra de ligações. Esses rótulos recalibram os limites do sistema e medem o acerto, com margem de erro. Nenhum áudio sai do computador da equipe (LGPD).</p>
+      <div class="grid g3">
+        <div class="stat"><div class="v">91% → 95%</div><div class="l">acerto do limite de voz após o treino com 43 rótulos meus</div></div>
+        <div class="stat"><div class="v">17 de 17</div><div class="l">casos difíceis que rotulei, separados pela regra que criei a partir deles</div></div>
+        <div class="stat"><div class="v">IC 95%</div><div class="l">intervalo de Wilson para o "erro máximo provável"</div></div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="scene" data-i="5">
+      <p class="kicker">Resultado</p>
+      <h2>Quanto tempo isso economiza?</h2>
+      <p class="lead">Arraste para simular com outra quantidade de ligações. Usa os tempos medidos neste projeto.</p>
+      <div class="sim">
+        <label for="qtd" style="font-weight:600">Ligações: <span id="qtdv"></span></label>
+        <input id="qtd" type="range" min="1000" max="100000" step="1000" value="21000">
+        <div class="vs">
+          <div class="stat"><div class="l">Ouvindo à mão (8 h por dia)</div><div class="v" id="manual"></div></div>
+          <div class="stat"><div class="l">Pipeline automático (máquina sozinha)</div><div class="v" id="auto"></div></div>
+        </div>
+      </div>
+      <p style="margin-top:18px">
+        <span class="tag">Python</span><span class="tag">faster-whisper</span><span class="tag">Silero VAD</span><span class="tag">pandas</span><span class="tag">openpyxl</span><span class="tag">API REST</span><span class="tag">Excel</span>
+      </p>
+    </section>
+  </main>
+
+  <footer>Projeto criado e treinado por Vinicius Ribeiro, com modelos de IA de código aberto (Whisper, Silero VAD) e apoio do Claude Code no desenvolvimento. Dados do cliente anonimizados. Números agregados do projeto real; exemplos da cena 4 são ilustrativos. Narração gerada com voz sintética.</footer>
+</div>
+
+<div class="player" role="region" aria-label="Apresentação">
+  <div class="in">
+    <button class="nav" id="ant" aria-label="Cena anterior">‹</button>
+    <button class="pbtn" id="play" aria-label="Reproduzir">▶</button>
+    <button class="nav" id="prox" aria-label="Próxima cena">›</button>
+    <div class="dots" id="dots"></div>
+    <span class="cap" id="cap">1 / 6</span>
+  </div>
+</div>
+
+<script>
+const AUDIOS = ["https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__9/-t-e-x-t_-t-o_-s-p-e-e-c-h-5bca4161-a86f-49f4-84e5-f579e5a17b88.mp3?Expires=2111782689&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=PispJW7QvVBTz8tINZVZFt2nMrUEjGmmS~8TnRpknkwlCWToC7jJHFjrg4l4qHIXLdHKaKeWm9YbvxebTBdamJQzMV3oAVLP55GABBF~Fv7JrxHJVf9265gKAkSRv0gzlo8MXUWG1f47Ueqtd3sH7oVHfiguU6ef4kJHCrnMsygf8mKphVG6I98J~9qcLAtiUiaGkAT9w7W5bgUo-BWJhPnDle5keWsOR2B1Q6OLL4hGCGyUa2LRE-856hke9q0yuyKmEgOzLtggyRCYSsNRiFFLgoerIRKT1JJYBbCHObMUmmEjx7AtXuXGEN64jJMhAKQks7pLCd4nXFUCZnQKvg__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__1/-t-e-x-t_-t-o_-s-p-e-e-c-h-8f8c04f9-45e8-4fc0-bf48-17b502c16c61.mp3?Expires=2111782268&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=0BADkjIXTkZhj8YmEK9ygR5To0HeMwrUmgdD~2ANTrH2ozFDYIBF7Gc53qo7gwLR4XMYVHE9xAS9a-SdanbpdcvtUIXeVZVSNnrsQJkm8XZOmEPrxhF6A4YRAuESmJPHqYm16B7V9wPFTvkO5Wv8BmzjqTqp7~qxG6s9Nj9f3QvuYV7vXJh~~4zA-vvLGAGXjBbY-Y25uYI~WeiOxbLtFAGHWLDT3PMhRlX6JzlPHTAoyWge~PRdg4vYauVbcTmjBhKWw1CoInRtxpKxqqPdJGXkoKZvoUMmmg1fyjYIimkl96VaOecIPemvaSsxGDPk6eHbmMg3j8F0280vmKp~tA__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__5/-t-e-x-t_-t-o_-s-p-e-e-c-h-1142d364-3506-4429-8016-d8428761971c.mp3?Expires=2111782687&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=exIfCfiBzkefuPcn8NE15D9JdmPVzSbEiAEejdDMEkanop5cG2ky7YR2dpYyEqbJGFdyzyvKxtC14mR0yLs1Ol7VMvETeZdRmdz7cUsYxJDP28q6D8vht2FfrwtofnrsA8Fh0IEz~f0h7jhCAla2XPexNR9AdGIn~WNWCGmuVJG~Zx1K-sgYSg8X5p3Yc4270jqjrrzLLNENOYIfzhGZcxWmv5ll2aGCPqwdLLHCp5op~GgdYR3C0IUSA0NuyEGXCBZAHNJrHJqgYAMUaomkJhVK~gB2h8ipdk~AFxkK3bg7do5hUwdM993j9JtuWiSKXwyves4L-1vH9937U8IZcg__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__9/-t-e-x-t_-t-o_-s-p-e-e-c-h-a42e6b60-1882-4211-93b4-ee8574d16486.mp3?Expires=2111782264&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=xUc~FFEwlzxxh-sMi-Xwy2~PtEMJYc-XysCkEcR1yg7J~8St220yA2UkVlQOCjcHGsTrSfn9QhPCh4dSenTinpII0T9MKELWch4ABU-2q9kYPbOTSaFzzuyOZbASKCj7IAoacUWXm32FKkp9vihYtRdRrA1nUFuNC1oP2gYizGozpnIw6c-VJvQx92Asjtjgm5huPdBO6JbADJRb8yNt55TZWVm9QkNMAXOGMFavNX9K8QyXwUXpmGGQlIVZVJf5yMe5J5IIaMQEikg31obWCWRCLQ8eAaj8784CcByJoOC1kaLQAC1MoQBdz5HQ9pO1DyRTrUboQS2kzLmoe2ulKQ__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__7/-t-e-x-t_-t-o_-s-p-e-e-c-h-2f9b586c-8a9e-4c8d-96da-67d5af24f2dd.mp3?Expires=2111782687&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=TIbxyb-rxYGuu6xH22k5YKVDU~tT71K4sKIaKMXe5KDq4M041cbC5s4moRvrshF4Q~AsrgRxyU5qC8GyvABLyoPMkM0NDkfeBdrtKDq-LSehYLfK6RNNgs-6srGvJMMUkTAYcHzZ~yirYlD5Tin20pC8oFmkRlimvd1Nl8vl8hxffNwHDnGjIRCtIVMY8T-zaqYeO-btiU8bYR~mWFAmZxMdfdEx3Gb0PqBuniotz7BCqWvKzKrGxpBdMNd5eUES1Dim-UxsgDYFAX~RC8aGv8y9aUipIeWE5iA62YudrHBMDRn3EfQ6-Yv90qiHJGc6f3pjTLn4LfHQYfjXyW3P9A__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__4/-t-e-x-t_-t-o_-s-p-e-e-c-h-563f96e9-fad5-429c-8a66-7594401ea071.mp3?Expires=2111782687&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=SW8o1MOAxuVj2XrVaBbX3dMh0WlMkAaSnifEQUXt1cjnW9xwbBlhyg3NxmEXZCshgajYC2AufOmCCzUgG9Du8nLA3iXxNWCzFeRC85DptxiFvu6am9-3vMneuOfZ7tqV6KT~hNp~MqFDUybvoQTKEX7paZhKLD9fg8WhaFofYC0LdOYczWbtQg-ks-d7S8x~J4ry3TAtTUzx7svEnWwhzbFxRXxdxFNxorefnAOFYoWaiCtl6XN0p5I1zE1oru1yH1S~VdHv9DqJXwEC7zwOJ7Q2pPr~96~fYcsWYOfAH92fcVnEqFPpJUnBX2pyfJP8zGpdHXDEy-2wJ7ncf6XyAA__"];
+const LEGENDAS = [
+ "Auditoria automática de ligações. Um sistema de IA criado por Vinicius Ribeiro.",
+ "O desafio: comprovar, ligação por ligação, se houve atendimento humano. Eram 21 mil gravações, quase 600 horas de áudio.",
+ "Vinicius desenhou o pipeline: download pela API, detecção de voz em todas e transcrição com IA só nas suspeitas.",
+ "Regras de negócio decidem se cada registro fatura, se houve script de encerramento e se há indício de falha operacional.",
+ "O treinamento foi feito por Vinicius, com os rótulos dele, e nenhum áudio sai do computador da equipe.",
+ "Projeto criado e treinado por Vinicius Ribeiro."
+];
+const scenes=[...document.querySelectorAll('.scene')];
+const dots=document.getElementById('dots');
+const audio=new Audio(); audio.preload="auto";
+let atual=0, tocando=false;
+
+scenes.forEach((_,i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Cena '+(i+1));b.innerHTML='<i></i>';b.onclick=()=>ir(i,tocando);dots.appendChild(b);});
+
+function ir(i,comAudio){
+  atual=Math.max(0,Math.min(scenes.length-1,i));
+  scenes.forEach((s,k)=>s.classList.toggle('on',k===atual));
+  [...dots.children].forEach((d,k)=>{d.classList.toggle('done',k<atual);d.querySelector('i').style.width=k<atual?'100%':'0';});
+  document.getElementById('cap').textContent=(atual+1)+' / '+scenes.length;
+  animarNumeros(scenes[atual]);
+  if(comAudio){audio.src=AUDIOS[atual];audio.play().catch(()=>{});}
+  else{audio.pause();}
+}
+audio.ontimeupdate=()=>{if(audio.duration){dots.children[atual].querySelector('i').style.width=(100*audio.currentTime/audio.duration)+'%';}};
+audio.onended=()=>{if(atual<scenes.length-1){ir(atual+1,true);}else{tocando=false;atualizaBtn();}};
+const playBtn=document.getElementById('play');
+function atualizaBtn(){playBtn.textContent=tocando?'❚❚':'▶';playBtn.setAttribute('aria-label',tocando?'Pausar':'Reproduzir');}
+playBtn.onclick=()=>{
+  if(tocando){audio.pause();tocando=false;}
+  else{tocando=true; if(!audio.src||audio.ended||audio.src.indexOf(AUDIOS[atual])<0){ir(atual,true);}else{audio.play().catch(()=>{});}}
+  atualizaBtn();
+};
+document.getElementById('ant').onclick=()=>ir(atual-1,tocando);
+document.getElementById('prox').onclick=()=>ir(atual+1,tocando);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')ir(atual+1,tocando);if(e.key==='ArrowLeft')ir(atual-1,tocando);if(e.key===' '&&e.target===document.body){e.preventDefault();playBtn.click();}});
+
+function animarNumeros(sc){
+  sc.querySelectorAll('[data-count]').forEach(el=>{
+    const fim=+el.dataset.count, suf=el.dataset.suf||''; const t0=performance.now();
+    const passo=t=>{const p=Math.min(1,(t-t0)/1200);const v=Math.round(fim*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('pt-BR')+suf;if(p<1)requestAnimationFrame(passo);};
+    requestAnimationFrame(passo);
+  });
+}
+
+// cena 3: etapas
+const DET=[
+ "<b>Download automático.</b> Um script lê a lista de IDs, busca cada gravação na API REST do sistema de telefonia e baixa o arquivo, já trazendo o agente responsável. 21.058 gravações em 5h26, cerca de 0,9 s cada, sem baixar de novo o que já existe.",
+ "<b>Detecção de voz em todas.</b> Um detector de atividade de voz mede quantos segundos de fala existem em cada gravação. 0,26 s por ligação: as 21 mil em cerca de 1h30.",
+ "<b>Transcrição só onde há dúvida.</b> Ligações com pouca voz, mais uma amostra de conferência, são transcritas com Whisper rodando localmente. 4.029 ligações (19%), com cache: nada é transcrito duas vezes.",
+ "<b>Regras de negócio.</b> Fatura quando há voz humana. A mensagem automática não conta. A regra também detecta fala rápida antes da mensagem final, um caso que enganava a primeira versão.",
+ "<b>Um único relatório Excel.</b> Painel com resumo em uma frase, indicadores, agentes para olhar, evolução por dia e hora, uma aba com as perguntas da gestão e link para ouvir cada ligação."
+];
+const det=document.getElementById('detalhe');
+document.querySelectorAll('#pipe .step').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pipe .step').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');det.innerHTML=DET[+b.dataset.k];});
+det.innerHTML=DET[0];
+
+// cena 4: casos
+const PERG=["Houve auditoria","Teve script de encerramento?","Teve falha sistêmica registrada?","Indício de falha operacional?","Faturar"];
+const CASOS=[
+ [["Sim","yes"],["Sim","yes"],["Não","yes"],["Não","yes"],["Sim","yes"]],
+ [["Sim","yes"],["Não se aplica","na"],["Não","yes"],["Não","yes"],["Não","no"]],
+ [["Sim","yes"],["—","na"],["Não","yes"],["Não","yes"],["Sim","yes"]]
+];
+const resp=document.getElementById('respostas');
+function caso(c){resp.innerHTML=PERG.map((p,i)=>`<div class="ans"><span>${p}</span><span class="pill ${CASOS[c][i][1]}">${CASOS[c][i][0]}</span></div>`).join('');}
+document.querySelectorAll('#casos button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#casos button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');caso(+b.dataset.c);});
+caso(0);
+
+// cena 6: simulador (tempos medidos: 101 s de áudio por ligação; máquina ~0,9 + 0,26 + 19% x 14,7 s)
+const qtd=document.getElementById('qtd');
+function fmtH(h){if(h<48)return Math.round(h)+' h';return (h/24).toLocaleString('pt-BR',{maximumFractionDigits:1})+' dias';}
+function sim(){
+  const n=+qtd.value; document.getElementById('qtdv').textContent=n.toLocaleString('pt-BR');
+  const horasManual=n*101/3600; const dias=horasManual/8;
+  document.getElementById('manual').textContent=(dias/21).toLocaleString('pt-BR',{maximumFractionDigits:1})+' meses';
+  const horasAuto=n*(0.9+0.26+0.19*14.7)/3600;
+  document.getElementById('auto').textContent=fmtH(horasAuto);
+}
+qtd.oninput=sim; sim();
+
+// tema
+const tema=document.getElementById('tema');
+tema.onclick=()=>{const r=document.documentElement;const escuro=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=escuro?'light':'dark';};
+animarNumeros(scenes[0]);
+</script>
+</body>
+</html>
