@@ -148,9 +148,9 @@
               <div class="science-main">
                 <div class="science-tag">Projeto 03 · Trabalho real · dados anonimizados</div>
                 <h3 class="science-title">Auditoria automática de ligações</h3>
-                <p class="science-lead">Pipeline em Python que audita 21 mil gravações de uma central de atendimento e decide, registro por registro, o que pode ser faturado: só as ligações com atendimento humano. Download pela API do sistema de telefonia, detecção de voz em todas e transcrição com Whisper apenas nas suspeitas.</p>
-                <p class="science-small">Ouvir tudo à mão levaria uns <strong>3,5 meses</strong>. A máquina faz o trabalho em cerca de um dia, <strong>sem enviar áudio para fora do computador</strong> (LGPD), e recalibra os limites com a conferência do auditor.</p>
-                <p class="science-principle">Desenvolvido com apoio do Claude Code (IA da Anthropic); defini as regras de negócio, conferi as amostras e revisei as decisões.</p>
+                <p class="science-lead">Sistema de IA que criei e treinei para auditar 21 mil gravações de uma central de atendimento e decidir, registro por registro, o que pode ser faturado: só as ligações com atendimento humano. Download pela API do sistema de telefonia, detecção de voz em todas e transcrição com Whisper apenas nas suspeitas.</p>
+                <p class="science-small">Ouvir tudo à mão levaria uns <strong>3,5 meses</strong>. A máquina faz o trabalho em cerca de um dia, <strong>sem enviar áudio para fora do computador</strong> (LGPD), e se recalibra com os rótulos que eu mesmo fiz ouvindo uma amostra das ligações.</p>
+                <p class="science-principle">Criei e treinei o sistema: desenhei o pipeline, defini as regras de negócio e rotulei as amostras que calibram os limites. Usa modelos de código aberto (Whisper, Silero VAD) e foi desenvolvido com apoio do Claude Code (IA da Anthropic).</p>
                 <div class="science-actions"><a class="button button-primary" href="auditoria-ligacoes/">Ver apresentação interativa ↗</a></div>
               </div>
               <figure class="science-video-panel science-figure">
@@ -159,8 +159,8 @@
                 <figcaption class="video-panel-footer"><span>Do download ao relatório</span><span>PYTHON / WHISPER / SILERO VAD / EXCEL</span></figcaption>
               </figure>
             </div>
-            <div class="science-metrics" aria-label="Resultados do projeto Auditoria de ligações"><div><strong>21.058</strong><span>gravações · 588 h de áudio</span></div><div><strong>0,26 s</strong><span>por ligação na detecção de voz</span></div><div><strong>19%</strong><span>transcritas · só onde há dúvida</span></div><div><strong>91% → 95%</strong><span>acerto do limite após calibração</span></div></div>
-            <p class="science-footnote">Cliente e dados anonimizados. Acerto medido em 43 ligações conferidas por auditor; amostra pequena, por isso o projeto também calcula a margem de erro.</p>
+            <div class="science-metrics" aria-label="Resultados do projeto Auditoria de ligações"><div><strong>21.058</strong><span>gravações · 588 h de áudio</span></div><div><strong>0,26 s</strong><span>por ligação na detecção de voz</span></div><div><strong>19%</strong><span>transcritas · só onde há dúvida</span></div><div><strong>91% → 95%</strong><span>acerto do limite após o meu treino</span></div></div>
+            <p class="science-footnote">Cliente e dados anonimizados. Acerto medido em 43 ligações que eu rotulei; amostra pequena, por isso o projeto também calcula a margem de erro.</p>
           </article>
         </div>
       </section>

@@ -95,16 +95,16 @@ a{color:var(--accent)}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><b>Vinicius Ribeiro</b> · Analista de Dados</div>
+    <div class="brand">Criado e treinado por <b>Vinicius Ribeiro</b></div>
     <button class="theme" id="tema" type="button">Tema</button>
   </header>
 
   <main class="stage" id="stage">
     <!-- 1 -->
     <section class="scene on" data-i="0">
-      <p class="kicker">Case de dados · Python + IA local</p>
+      <p class="kicker">Projeto de Vinicius Ribeiro · Python + IA local</p>
       <h1>Auditoria automática de ligações</h1>
-      <p class="lead">Meses de escuta manual trocados por um processo automático, local e auditável, com 21 mil gravações de uma central de atendimento.</p>
+      <p class="lead">Um sistema de inteligência artificial que criei e treinei para trocar meses de escuta manual por um processo automático, local e auditável, aplicado a 21 mil gravações de uma central de atendimento.</p>
       <div class="grid g4">
         <div class="stat"><div class="v" data-count="21058">0</div><div class="l">gravações auditadas</div></div>
         <div class="stat"><div class="v" data-count="588" data-suf=" h">0</div><div class="l">de áudio analisadas</div></div>
@@ -130,7 +130,7 @@ a{color:var(--accent)}
     <section class="scene" data-i="2">
       <p class="kicker">A solução</p>
       <h2>Um pipeline que só gasta tempo onde há dúvida</h2>
-      <p class="lead">Clique em cada etapa.</p>
+      <p class="lead">Desenhei cada etapa, do download ao relatório. Clique para ver os detalhes.</p>
       <div class="pipe" id="pipe">
         <button class="step sel" data-k="0"><div class="n">1</div><div class="t">Download</div><div class="s">API do sistema</div></button>
         <button class="step" data-k="1"><div class="n">2</div><div class="t">Detecção de voz</div><div class="s">todas as ligações</div></button>
@@ -160,12 +160,12 @@ a{color:var(--accent)}
 
     <!-- 5 -->
     <section class="scene" data-i="4">
-      <p class="kicker">Confiança</p>
-      <h2>A máquina aprende com o auditor</h2>
-      <p class="lead">O auditor confere uma amostra. Os rótulos recalibram os limites e medem o acerto com margem de erro. Nenhum áudio sai do computador da equipe (LGPD).</p>
+      <p class="kicker">Treinamento</p>
+      <h2>Treinado com os meus rótulos</h2>
+      <p class="lead">Ouvi e rotulei uma amostra de ligações. Esses rótulos recalibram os limites do sistema e medem o acerto, com margem de erro. Nenhum áudio sai do computador da equipe (LGPD).</p>
       <div class="grid g3">
-        <div class="stat"><div class="v">91% → 95%</div><div class="l">acerto do limite de voz após calibrar com 43 rótulos</div></div>
-        <div class="stat"><div class="v">17 de 17</div><div class="l">casos difíceis conferidos, separados pela regra de voz antes da mensagem</div></div>
+        <div class="stat"><div class="v">91% → 95%</div><div class="l">acerto do limite de voz após o treino com 43 rótulos meus</div></div>
+        <div class="stat"><div class="v">17 de 17</div><div class="l">casos difíceis que rotulei, separados pela regra que criei a partir deles</div></div>
         <div class="stat"><div class="v">IC 95%</div><div class="l">intervalo de Wilson para o "erro máximo provável"</div></div>
       </div>
     </section>
@@ -189,7 +189,7 @@ a{color:var(--accent)}
     </section>
   </main>
 
-  <footer>Dados do cliente anonimizados. Números agregados do projeto real; exemplos da cena 4 são ilustrativos. Narração gerada com voz sintética.</footer>
+  <footer>Projeto criado e treinado por Vinicius Ribeiro, com modelos de IA de código aberto (Whisper, Silero VAD) e apoio do Claude Code no desenvolvimento. Dados do cliente anonimizados. Números agregados do projeto real; exemplos da cena 4 são ilustrativos. Narração gerada com voz sintética.</footer>
 </div>
 
 <div class="player" role="region" aria-label="Apresentação">
@@ -203,14 +203,14 @@ a{color:var(--accent)}
 </div>
 
 <script>
-const AUDIOS = ["https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__6/-t-e-x-t_-t-o_-s-p-e-e-c-h-d06e1cdc-9fee-4989-876e-2d6ca3fc734f.mp3?Expires=2111782260&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=r-gr0m~lJoOkXgr9uhPWt7df6itEBRt0b~w2QTiS9d23oMpM3FpKNxcTwe0JETd8z4UvwZ56e0pWmTpixMxUc1rDocvqV0P1SusVP0Hp~PDdwtFijCl8-0L~~Re5~~5~rd6t~f4fDk8tUHYGqqoF-0sGKw7TR1oqgmThiP~IMl2pFB2xmhF1Pv8nOvkxRQ42N8CqfuoRAX3wTXKj8LnYMuoKS30-nTP4beCjQJdrJeZO7Fb2o1Eeu7KniaWYJEvc-HruCzohEH--LPwc~HIpI4IeBF3RExmHNsf7BUOF8Iwc~D915FkCGhH2lOjSUQj7saS28ix3K-pBhxP6lc-Zbg__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__1/-t-e-x-t_-t-o_-s-p-e-e-c-h-8f8c04f9-45e8-4fc0-bf48-17b502c16c61.mp3?Expires=2111782268&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=0BADkjIXTkZhj8YmEK9ygR5To0HeMwrUmgdD~2ANTrH2ozFDYIBF7Gc53qo7gwLR4XMYVHE9xAS9a-SdanbpdcvtUIXeVZVSNnrsQJkm8XZOmEPrxhF6A4YRAuESmJPHqYm16B7V9wPFTvkO5Wv8BmzjqTqp7~qxG6s9Nj9f3QvuYV7vXJh~~4zA-vvLGAGXjBbY-Y25uYI~WeiOxbLtFAGHWLDT3PMhRlX6JzlPHTAoyWge~PRdg4vYauVbcTmjBhKWw1CoInRtxpKxqqPdJGXkoKZvoUMmmg1fyjYIimkl96VaOecIPemvaSsxGDPk6eHbmMg3j8F0280vmKp~tA__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__6/-t-e-x-t_-t-o_-s-p-e-e-c-h-3a88f125-6748-48bc-b2c7-089e6e403ee4.mp3?Expires=2111782268&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=H7DGoT6B5tCTdICjLPaLcZiRT7MqbKJBtH5BOxf5YgaBGbzGmwTzdnGzlOLaSrRewsoaaU7fi2ko8DlznVbnYhWmFnnS3MgTEt44jQK08m~3OrZzflo6bif0cY9f8fujLylrdmBJdHzBJXcG6AaFlvIxvO7l2pd0Om9ftAMo2EsMm5rYuvp8t603IQcY7H3RHTY1Vkxxwwd2HDxcFOxwluo~bVinVVttXJw~S45uNY57oksqkpC81tOVJAUTa2vX4s-RZm7Aj-kUqusy245xLotfbvZakY0AvmKQcN-hTWhqv8e5k-UF~HcJk-9o6uqDPW1S5fvoDWDoT1vF-37f6w__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__9/-t-e-x-t_-t-o_-s-p-e-e-c-h-a42e6b60-1882-4211-93b4-ee8574d16486.mp3?Expires=2111782264&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=xUc~FFEwlzxxh-sMi-Xwy2~PtEMJYc-XysCkEcR1yg7J~8St220yA2UkVlQOCjcHGsTrSfn9QhPCh4dSenTinpII0T9MKELWch4ABU-2q9kYPbOTSaFzzuyOZbASKCj7IAoacUWXm32FKkp9vihYtRdRrA1nUFuNC1oP2gYizGozpnIw6c-VJvQx92Asjtjgm5huPdBO6JbADJRb8yNt55TZWVm9QkNMAXOGMFavNX9K8QyXwUXpmGGQlIVZVJf5yMe5J5IIaMQEikg31obWCWRCLQ8eAaj8784CcByJoOC1kaLQAC1MoQBdz5HQ9pO1DyRTrUboQS2kzLmoe2ulKQ__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__1/-t-e-x-t_-t-o_-s-p-e-e-c-h-408097de-f511-4128-a742-7556c6320d5b.mp3?Expires=2111782268&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=PIhibSHnvHk~bgYed5pjrg4xtlNC3GMAZJkgYjoozlWJW0c7ARm3ox59zW9X9JapDo1YBYgBJfk4sG0TnZPhcW3m98QYJUroJy49PfR34oFHGaEaOM0H~taxTy6uw-E~0L8vpRUN33noaTn5Il1WkrTt-BhpJ8hIZVb~UQjbpXjN8Qtz-SCySbeG8QgmcddD--14xqLJ56~ezwZ1ePQmMGP9TDlcD6WO4qahgMqRoG4dxtglmMI0WKh5rFnOu7l6MoT-3zh8a5ajJZeUD8l9N76Mb6mCDNsHfvCcz31ogvfVMgZrJd1tRN7IRieXSCfJXOQOHVruEiihVzxD6aQ0IA__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__9/-t-e-x-t_-t-o_-s-p-e-e-c-h-71bafa08-796b-4ba7-9e61-7ca6f68fc992.mp3?Expires=2111782268&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=klA5OG9iiQLnht9V2oVURXMjvulvmZYTvY0UfkaQ22Yy4XshHJ3Afuy23UJIhfDodaMI0XlKeLo~jlATNd8oYY5-ZeIaEVQNYgqrf1KNmi0gurXBShtAR3Z097nE7RGXLOqex5e-39zJiVjRcR9I6f5zNaMy~O2AO1qcEjKmNjim0mZiIs-swFMtLOv7B0~82IqH7ic~X5GkM0evFMo4bolNNNduHgEdR8Y9L0Oz8VwpE4oOJQteNamlH4wygJhPzF4k6iyvrAK8pwmY1hKVcgqkVPuc--1LkljFtlK9QEmPvxW3rNUfcwKRi-rH3CzI8yop8HrMKAVLtGmXAbwhPQ__"];
+const AUDIOS = ["https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__9/-t-e-x-t_-t-o_-s-p-e-e-c-h-5bca4161-a86f-49f4-84e5-f579e5a17b88.mp3?Expires=2111782689&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=PispJW7QvVBTz8tINZVZFt2nMrUEjGmmS~8TnRpknkwlCWToC7jJHFjrg4l4qHIXLdHKaKeWm9YbvxebTBdamJQzMV3oAVLP55GABBF~Fv7JrxHJVf9265gKAkSRv0gzlo8MXUWG1f47Ueqtd3sH7oVHfiguU6ef4kJHCrnMsygf8mKphVG6I98J~9qcLAtiUiaGkAT9w7W5bgUo-BWJhPnDle5keWsOR2B1Q6OLL4hGCGyUa2LRE-856hke9q0yuyKmEgOzLtggyRCYSsNRiFFLgoerIRKT1JJYBbCHObMUmmEjx7AtXuXGEN64jJMhAKQks7pLCd4nXFUCZnQKvg__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__1/-t-e-x-t_-t-o_-s-p-e-e-c-h-8f8c04f9-45e8-4fc0-bf48-17b502c16c61.mp3?Expires=2111782268&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=0BADkjIXTkZhj8YmEK9ygR5To0HeMwrUmgdD~2ANTrH2ozFDYIBF7Gc53qo7gwLR4XMYVHE9xAS9a-SdanbpdcvtUIXeVZVSNnrsQJkm8XZOmEPrxhF6A4YRAuESmJPHqYm16B7V9wPFTvkO5Wv8BmzjqTqp7~qxG6s9Nj9f3QvuYV7vXJh~~4zA-vvLGAGXjBbY-Y25uYI~WeiOxbLtFAGHWLDT3PMhRlX6JzlPHTAoyWge~PRdg4vYauVbcTmjBhKWw1CoInRtxpKxqqPdJGXkoKZvoUMmmg1fyjYIimkl96VaOecIPemvaSsxGDPk6eHbmMg3j8F0280vmKp~tA__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__5/-t-e-x-t_-t-o_-s-p-e-e-c-h-1142d364-3506-4429-8016-d8428761971c.mp3?Expires=2111782687&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=exIfCfiBzkefuPcn8NE15D9JdmPVzSbEiAEejdDMEkanop5cG2ky7YR2dpYyEqbJGFdyzyvKxtC14mR0yLs1Ol7VMvETeZdRmdz7cUsYxJDP28q6D8vht2FfrwtofnrsA8Fh0IEz~f0h7jhCAla2XPexNR9AdGIn~WNWCGmuVJG~Zx1K-sgYSg8X5p3Yc4270jqjrrzLLNENOYIfzhGZcxWmv5ll2aGCPqwdLLHCp5op~GgdYR3C0IUSA0NuyEGXCBZAHNJrHJqgYAMUaomkJhVK~gB2h8ipdk~AFxkK3bg7do5hUwdM993j9JtuWiSKXwyves4L-1vH9937U8IZcg__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__9/-t-e-x-t_-t-o_-s-p-e-e-c-h-a42e6b60-1882-4211-93b4-ee8574d16486.mp3?Expires=2111782264&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=xUc~FFEwlzxxh-sMi-Xwy2~PtEMJYc-XysCkEcR1yg7J~8St220yA2UkVlQOCjcHGsTrSfn9QhPCh4dSenTinpII0T9MKELWch4ABU-2q9kYPbOTSaFzzuyOZbASKCj7IAoacUWXm32FKkp9vihYtRdRrA1nUFuNC1oP2gYizGozpnIw6c-VJvQx92Asjtjgm5huPdBO6JbADJRb8yNt55TZWVm9QkNMAXOGMFavNX9K8QyXwUXpmGGQlIVZVJf5yMe5J5IIaMQEikg31obWCWRCLQ8eAaj8784CcByJoOC1kaLQAC1MoQBdz5HQ9pO1DyRTrUboQS2kzLmoe2ulKQ__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__7/-t-e-x-t_-t-o_-s-p-e-e-c-h-2f9b586c-8a9e-4c8d-96da-67d5af24f2dd.mp3?Expires=2111782687&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=TIbxyb-rxYGuu6xH22k5YKVDU~tT71K4sKIaKMXe5KDq4M041cbC5s4moRvrshF4Q~AsrgRxyU5qC8GyvABLyoPMkM0NDkfeBdrtKDq-LSehYLfK6RNNgs-6srGvJMMUkTAYcHzZ~yirYlD5Tin20pC8oFmkRlimvd1Nl8vl8hxffNwHDnGjIRCtIVMY8T-zaqYeO-btiU8bYR~mWFAmZxMdfdEx3Gb0PqBuniotz7BCqWvKzKrGxpBdMNd5eUES1Dim-UxsgDYFAX~RC8aGv8y9aUipIeWE5iA62YudrHBMDRn3EfQ6-Yv90qiHJGc6f3pjTLn4LfHQYfjXyW3P9A__", "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-s-p-e-e-c-h-v1/media__4/-t-e-x-t_-t-o_-s-p-e-e-c-h-563f96e9-fad5-429c-8a66-7594401ea071.mp3?Expires=2111782687&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=SW8o1MOAxuVj2XrVaBbX3dMh0WlMkAaSnifEQUXt1cjnW9xwbBlhyg3NxmEXZCshgajYC2AufOmCCzUgG9Du8nLA3iXxNWCzFeRC85DptxiFvu6am9-3vMneuOfZ7tqV6KT~hNp~MqFDUybvoQTKEX7paZhKLD9fg8WhaFofYC0LdOYczWbtQg-ks-d7S8x~J4ry3TAtTUzx7svEnWwhzbFxRXxdxFNxorefnAOFYoWaiCtl6XN0p5I1zE1oru1yH1S~VdHv9DqJXwEC7zwOJ7Q2pPr~96~fYcsWYOfAH92fcVnEqFPpJUnBX2pyfJP8zGpdHXDEy-2wJ7ncf6XyAA__"];
 const LEGENDAS = [
- "Auditoria automática de ligações. Um projeto de dados que trocou meses de escuta manual por um processo automático, local e auditável.",
+ "Auditoria automática de ligações. Um sistema de IA criado por Vinicius Ribeiro.",
  "O desafio: comprovar, ligação por ligação, se houve atendimento humano. Eram 21 mil gravações, quase 600 horas de áudio.",
- "Um pipeline em Python: download pela API, detecção de voz em todas e transcrição com IA só nas suspeitas.",
+ "Vinicius desenhou o pipeline: download pela API, detecção de voz em todas e transcrição com IA só nas suspeitas.",
  "Regras de negócio decidem se cada registro fatura, se houve script de encerramento e se há indício de falha operacional.",
- "A máquina aprende com o auditor, e nenhum áudio sai do computador da equipe.",
- "Python, IA de código aberto, custo zero de software e um processo que a equipe repete sozinha."
+ "O treinamento foi feito por Vinicius, com os rótulos dele, e nenhum áudio sai do computador da equipe.",
+ "Projeto criado e treinado por Vinicius Ribeiro."
 ];
 const scenes=[...document.querySelectorAll('.scene')];
 const dots=document.getElementById('dots');
