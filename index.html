@@ -98,7 +98,7 @@
         <div class="container">
           <div class="section-heading">
             <div><p class="section-index">01 / Ciência de Dados</p><h2 id="science-title">Modelos avaliados <em>fora da amostra.</em></h2></div>
-            <p>Dois projetos completos, da coleta ao deploy. Em ambos, o resultado é medido contra uma referência simples e as falhas ficam documentadas.</p>
+            <p>Três projetos completos, da coleta à entrega. Em todos, o resultado é medido contra uma referência simples e as falhas ficam documentadas.</p>
           </div>
 
           <article class="project">
@@ -142,6 +142,25 @@
             </div>
             <div class="science-metrics" aria-label="Resultados do projeto Atraso de Entregas"><div><strong>91 mil</strong><span>pedidos · dados públicos</span></div><div><strong>0,70 <small>vs 0,43</small></strong><span>ROC-AUC · modelo versus regra simples</span></div><div><strong>8</strong><span>datas no backtest temporal</span></div><div><strong>24</strong><span>testes automatizados + CI</span></div></div>
             <p class="science-footnote">Teste em pedidos de mar–jun/2018 (n = 18.603, 3,6% de atrasos). As premissas de custo são hipóteses; o modelo indica risco, não causa.</p>
+          </article>
+          <article class="project">
+            <div class="science-grid">
+              <div class="science-main">
+                <div class="science-tag">Projeto 03 · Trabalho real · dados anonimizados</div>
+                <h3 class="science-title">Auditoria automática de ligações</h3>
+                <p class="science-lead">Pipeline em Python que audita 21 mil gravações de uma central de atendimento e decide, registro por registro, o que pode ser faturado: só as ligações com atendimento humano. Download pela API do sistema de telefonia, detecção de voz em todas e transcrição com Whisper apenas nas suspeitas.</p>
+                <p class="science-small">Ouvir tudo à mão levaria uns <strong>3,5 meses</strong>. A máquina faz o trabalho em cerca de um dia, <strong>sem enviar áudio para fora do computador</strong> (LGPD), e recalibra os limites com a conferência do auditor.</p>
+                <p class="science-principle">Desenvolvido com apoio do Claude Code (IA da Anthropic); defini as regras de negócio, conferi as amostras e revisei as decisões.</p>
+                <div class="science-actions"><a class="button button-primary" href="auditoria-ligacoes/">Ver apresentação interativa ↗</a></div>
+              </div>
+              <figure class="science-video-panel science-figure">
+                <div class="video-panel-heading"><span class="mono">APRESENTAÇÃO NARRADA</span><span class="video-duration">6 CENAS</span></div>
+                <img src="assets/thumb-auditoria.webp" alt="Cena da apresentação: as cinco etapas do pipeline, do download à geração do relatório, e o funil de 21.058 gravações para 4.029 transcritas" loading="lazy">
+                <figcaption class="video-panel-footer"><span>Do download ao relatório</span><span>PYTHON / WHISPER / SILERO VAD / EXCEL</span></figcaption>
+              </figure>
+            </div>
+            <div class="science-metrics" aria-label="Resultados do projeto Auditoria de ligações"><div><strong>21.058</strong><span>gravações · 588 h de áudio</span></div><div><strong>0,26 s</strong><span>por ligação na detecção de voz</span></div><div><strong>19%</strong><span>transcritas · só onde há dúvida</span></div><div><strong>91% → 95%</strong><span>acerto do limite após calibração</span></div></div>
+            <p class="science-footnote">Cliente e dados anonimizados. Acerto medido em 43 ligações conferidas por auditor; amostra pequena, por isso o projeto também calcula a margem de erro.</p>
           </article>
         </div>
       </section>
